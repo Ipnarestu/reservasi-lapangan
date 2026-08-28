@@ -102,20 +102,18 @@ php artisan key:generate
 
 5. Setup Database
 
-Buat database di MySQL:
+Buat database di MySQL sesuai dengan keinginan Anda.
 
-CREATE DATABASE reservasi_lapangan;
-
-Update file .env:
+Update file .env sesuai dengan konfigurasi database Anda:
 
 DB_CONNECTION=mysql
 DB_HOST=127.0.0.1
 DB_PORT=3306
-DB_DATABASE=reservasi_lapangan
-DB_USERNAME=root
-DB_PASSWORD=
+DB_DATABASE=nama_database_anda
+DB_USERNAME=username_anda
+DB_PASSWORD=password_anda
 
-Migrasi database:
+Jalankan migrasi database:
 
 php artisan migrate --seed
 

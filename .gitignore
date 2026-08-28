@@ -1,0 +1,105 @@
+# =====================
+# LARAVEL / PHP
+# =====================
+/vendor/
+/node_modules/
+/bootstrap/cache/
+/storage/*.key
+/storage/*.lock
+/storage/logs/
+/storage/framework/
+/public/hot
+/public/storage
+.env
+.env.backup
+.env.*.local
+.phpunit.result.cache
+.phpunit.cache
+Homestead.json
+Homestead.yaml
+docker-compose.override.yml
+composer.lock
+package-lock.json
+yarn.lock
+
+# =====================
+# LOGS & DEBUG
+# =====================
+*.log
+npm-debug.log
+yarn-error.log
+error_log
+debug.log
+
+# =====================
+# OS FILES
+# =====================
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.tmp
+*.temp
+
+# =====================
+# IDE
+# =====================
+/.idea
+/.vscode
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+
+# =====================
+# CACHE
+# =====================
+.cache/
+tmp/
+temp/
+*.cache
+
+# =====================
+# DATABASE
+# =====================
+*.db
+*.sqlite
+*.sqlite3
+*.sql
+
+# =====================
+# BUILD OUTPUT
+# =====================
+dist/
+build/
+*.zip
+*.rar
+*.gz
+
+# =====================
+# ENVIRONMENT
+# =====================
+.env
+.env.local
+.env.*.local
+.env.production
+.env.staging
+
+# =====================
+# TEST COVERAGE
+# =====================
+coverage/
+tests/coverage/
+*.test
+*.spec
+
+# =====================
+# MISC
+# =====================
+*.sublime-*
+.htaccess
+.htpasswd
+*.pem
+*.key
+*.crt

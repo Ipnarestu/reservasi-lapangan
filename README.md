@@ -1,109 +1,222 @@
+Aplikasi Reservasi Lapangan
 
-# Hotel Hebat Web App
+Aplikasi berbasis web untuk reservasi lapangan (futsal, basket, bulutangkis, tenis, dll) menggunakan Laravel 11.
 
-This comprehensive hotel web application, developed using the Laravel V8 framework, offers a seamless journey from reservation to payment completion. With its intuitive interface and robust features, users can effortlessly browse available rooms, make reservations for their desired dates, manage bookings, and complete secure payments, all within a single platform. Built with a focus on user experience and efficiency, this application streamlines the entire hotel booking process for both guests and administrators, enhancing the overall experience for all stakeholders involved
+---
 
+Fitur Utama
 
+User / Pengunjung
+- Login & Register - Autentikasi pengguna
+- Lihat Lapangan - Cek daftar lapangan dan ketersediaan
+- Booking Lapangan - Reservasi lapangan online
+- Pembayaran - Konfirmasi pembayaran booking
+- Riwayat Booking - Lihat riwayat reservasi
+- Profil - Edit profil pengguna
 
-## Features
+Admin
+- Dashboard Admin - Statistik reservasi
+- Kelola Lapangan - CRUD lapangan (tambah, edit, hapus)
+- Kelola Jadwal - Atur jadwal lapangan
+- Kelola Booking - Verifikasi dan kelola reservasi
+- Kelola User - Manajemen pengguna
+- Kelola Pembayaran - Verifikasi pembayaran
+- Laporan - Export laporan reservasi
 
-- **Room Availability Search**: Users can search for room availability based on check-in dates, number of guests, and other preferences such as room type or amenities.
-- **Room Descriptions**: Detailed information about each available room type, including photos, amenities, bed sizes, and pricing.
-- **Room Reservation**: The ability to book rooms directly through the website by selecting check-in dates, number of rooms, and entering contact information.
-- **Reservation Confirmation**: Users receive an email or confirmation message after successfully booking a room with details of their reservation.
-- **Cancellation and Reservation Changes**: Feature allowing users to cancel or modify their reservations, with appropriate cancellation policies.
-- **Payment Options**: Providing various convenient payment methods, such as credit cards, bank transfers, or cash payment upon arrival.
-- **Calendar Integration**: Users can add their reservation details to their digital calendars to keep track of their stay dates.
+---
 
-## Screenshoots
+Teknologi
 
-![image](https://github.com/fauzanlm/laravel-hotel-web-app/assets/70043864/c16b2bf9-5049-49a5-bb8c-9fff8a8b4a32)
-![image](https://github.com/fauzanlm/laravel-hotel-web-app/assets/70043864/6bc14de1-7dee-4bd5-a27d-9a26cecaf2f1)
-![image](https://github.com/fauzanlm/laravel-hotel-web-app/assets/70043864/0aadcb07-d116-4141-9b84-1b5345c8ca2a)
-![image](https://github.com/fauzanlm/laravel-hotel-web-app/assets/70043864/15bc6d78-f56c-4680-bea4-052b41dc6b39)
-![image](https://github.com/fauzanlm/laravel-hotel-web-app/assets/70043864/ecba58e9-69a2-46a5-83cf-917676f22853)
-![image](https://github.com/fauzanlm/laravel-hotel-web-app/assets/70043864/ce3b8c94-fe5f-443d-af86-12e417751069)
-![image](https://github.com/fauzanlm/laravel-hotel-web-app/assets/70043864/9c612d77-c27d-480d-8638-7bcb3752f45f)
+Backend: Laravel 11
+Frontend: Blade, Bootstrap 5, Tailwind CSS
+Database: MySQL
+Authentication: Laravel Breeze
+Payment Gateway: Midtrans / Xendit (opsional)
+Version Control: Git & GitHub
 
+---
 
+Struktur Project
 
-## Tech Stack
+reservasi-lapangan/
+├── app/
+│   ├── Http/
+│   │   ├── Controllers/
+│   │   │   ├── Admin/
+│   │   │   │   ├── DashboardController.php
+│   │   │   │   ├── LapanganController.php
+│   │   │   │   └── BookingController.php
+│   │   │   ├── BookingController.php
+│   │   │   ├── PaymentController.php
+│   │   │   └── ProfileController.php
+│   │   └── Middleware/
+│   └── Models/
+│       ├── User.php
+│       ├── Lapangan.php
+│       ├── Booking.php
+│       └── Payment.php
+├── database/
+│   ├── migrations/
+│   └── seeders/
+├── resources/
+│   ├── views/
+│   │   ├── admin/
+│   │   ├── user/
+│   │   └── layouts/
+│   └── css/
+├── routes/
+│   ├── web.php
+│   └── api.php
+├── public/
+├── .env
+├── composer.json
+└── README.md
 
-**Framework:** Laravel, Bootstrap
+---
 
-**Database:** MySQL or sqlite
+Cara Menjalankan
 
+1. Prasyarat
 
-## Run Locally
+Pastikan Anda sudah menginstall:
 
+PHP 8.1+
+Composer
+MySQL 5.7+
+Node.js 16+ (opsional)
 
-[Download .zip file](https://github.com/fauzanlm/laravel-hotel-web-app/archive/refs/heads/main.zip) and extract to your folder
+2. Clone Repository
 
-OR
+git clone https://github.com/Ipnarestu/reservasi-lapangan.git
+cd reservasi-lapangan
 
-Clone the project
+3. Install Dependencies
 
+composer install
+npm install
 
-```bash
-  cd your-folder
-  git clone https://github.com/fauzanlm/laravel-hotel-web-app.git
-```
+4. Setup Environment
 
-Go to the project directory
+cp .env.example .env
+php artisan key:generate
 
-```bash
-  cd laravel-hotel-web-app
-```
+5. Setup Database
 
-Install Packages
+Buat database di MySQL:
 
-```bash
-  composer install
-```
-Copy .env.example to .env
+CREATE DATABASE reservasi_lapangan;
 
-```bash
-  cp .env.example .env
-```
-Generate AppKey
+Update file .env:
 
-```bash
-  php artisan key:generate
-```
-
-Create a new database your-database-name
-Open .env on your code editor and set the .env database config
-
-```
 DB_CONNECTION=mysql
 DB_HOST=127.0.0.1
 DB_PORT=3306
-DB_DATABASE=your-database-name
+DB_DATABASE=reservasi_lapangan
 DB_USERNAME=root
 DB_PASSWORD=
-```
 
-Migrate project to generate table
+Migrasi database:
 
-```bash
-  php artisan migrate
-```
-After creating a table, we'll seeding database, run seed command
+php artisan migrate --seed
 
-```bash
-  php artisan db:seed
-```
-Run project
+6. Jalankan Aplikasi
 
-```bash
-  php artisan serve
-```
+php artisan serve
 
-open your project locally : http://localhost/8000 (port and host adjust)
+Akses: http://localhost:8000
 
+7. Compile Frontend (Opsional)
 
-## Authors
+npm run dev
+npm run build
 
-- [@fauzanlm](https://www.github.com/fauzanlm)
+---
 
+Akun Default (Seeder)
 
+Role: Admin
+Email: admin@example.com
+Password: password
+
+Role: User
+Email: user@example.com
+Password: password
+
+---
+
+API Endpoints
+
+Method: POST
+Endpoint: /api/login
+Deskripsi: Login user
+
+Method: POST
+Endpoint: /api/register
+Deskripsi: Register user
+
+Method: GET
+Endpoint: /api/lapangan
+Deskripsi: Daftar lapangan
+
+Method: GET
+Endpoint: /api/lapangan/{id}
+Deskripsi: Detail lapangan
+
+Method: POST
+Endpoint: /api/booking
+Deskripsi: Buat booking
+
+Method: GET
+Endpoint: /api/booking
+Deskripsi: Riwayat booking
+
+Method: PUT
+Endpoint: /api/booking/{id}
+Deskripsi: Update booking
+
+Method: DELETE
+Endpoint: /api/booking/{id}
+Deskripsi: Batalkan booking
+
+---
+
+Troubleshooting
+
+Class not found
+composer dump-autoload
+
+Key path not found
+php artisan key:generate
+
+Migration error
+php artisan migrate:fresh --seed
+
+Permission denied (Linux/Mac)
+chmod -R 777 storage bootstrap/cache
+
+---
+
+Kontribusi
+
+1. Fork repository
+2. Buat branch baru (git checkout -b fitur-baru)
+3. Commit perubahan (git commit -m 'Tambah fitur baru')
+4. Push ke branch (git push origin fitur-baru)
+5. Buat Pull Request
+
+---
+
+Author
+
+Ipnarestu
+GitHub: https://github.com/Ipnarestu
+
+---
+
+License
+
+MIT License
+
+---
+
+Dibuat untuk memudahkan reservasi lapangan

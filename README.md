@@ -36,43 +36,7 @@ Version Control: Git & GitHub
 
 ---
 
-Struktur Project
 
-reservasi-lapangan/
-├── app/
-│   ├── Http/
-│   │   ├── Controllers/
-│   │   │   ├── Admin/
-│   │   │   │   ├── DashboardController.php
-│   │   │   │   ├── LapanganController.php
-│   │   │   │   └── BookingController.php
-│   │   │   ├── BookingController.php
-│   │   │   ├── PaymentController.php
-│   │   │   └── ProfileController.php
-│   │   └── Middleware/
-│   └── Models/
-│       ├── User.php
-│       ├── Lapangan.php
-│       ├── Booking.php
-│       └── Payment.php
-├── database/
-│   ├── migrations/
-│   └── seeders/
-├── resources/
-│   ├── views/
-│   │   ├── admin/
-│   │   ├── user/
-│   │   └── layouts/
-│   └── css/
-├── routes/
-│   ├── web.php
-│   └── api.php
-├── public/
-├── .env
-├── composer.json
-└── README.md
-
----
 
 Cara Menjalankan
 
